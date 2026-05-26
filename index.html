@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your daily calorie intake with a beautiful, modern calorie tracker. Set goals, log meals, and monitor your nutrition journey." />
+  <title>CalorieFlow — Daily Calorie Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────── Floating background orbs ───────── -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" id="app-header">
+      <div class="header__brand">
+        <div class="header__logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5"/>
+            <path d="M16 8 C12 14, 10 18, 16 24 C22 18, 20 14, 16 8Z" fill="url(#logo-grad)"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="header__title">Calorie<span class="header__title--accent">Flow</span></h1>
+      </div>
+      <div class="header__actions">
+        <button class="btn btn--icon" id="btn-settings" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ───────── Date Selector ───────── -->
+    <section class="date-nav" id="date-nav">
+      <button class="btn btn--icon btn--ghost" id="btn-prev-day" aria-label="Previous day">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="date-nav__display" id="btn-date-display">
+        <span class="date-nav__day" id="date-day">Today</span>
+        <span class="date-nav__full" id="date-full">May 26, 2026</span>
+      </button>
+      <button class="btn btn--icon btn--ghost" id="btn-next-day" aria-label="Next day">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </section>
+
+    <!-- ───────── Calorie Ring / Summary ───────── -->
+    <section class="summary-card" id="summary-card">
+      <div class="ring-container">
+        <svg class="ring" viewBox="0 0 180 180">
+          <circle class="ring__bg" cx="90" cy="90" r="78" />
+          <circle class="ring__progress" id="ring-progress" cx="90" cy="90" r="78" />
+        </svg>
+        <div class="ring__info">
+          <span class="ring__remaining" id="ring-remaining">2000</span>
+          <span class="ring__label">remaining</span>
+        </div>
+      </div>
+      <div class="summary-stats">
+        <div class="stat" id="stat-goal">
+          <span class="stat__value" id="stat-goal-val">2000</span>
+          <span class="stat__label">Goal</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat" id="stat-consumed">
+          <span class="stat__value" id="stat-consumed-val">0</span>
+          <span class="stat__label">Consumed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat" id="stat-burned">
+          <span class="stat__value" id="stat-burned-val">0</span>
+          <span class="stat__label">Burned</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Macro Breakdown ───────── -->
+    <section class="macros" id="macros-section">
+      <div class="macro-bar" id="macro-protein">
+        <div class="macro-bar__header">
+          <span class="macro-bar__icon" style="--macro-clr: var(--clr-protein);">🥩</span>
+          <span class="macro-bar__name">Protein</span>
+          <span class="macro-bar__value"><span id="macro-protein-val">0</span>g</span>
+        </div>
+        <div class="macro-bar__track">
+          <div class="macro-bar__fill" id="macro-protein-fill" style="--macro-clr: var(--clr-protein);"></div>
+        </div>
+      </div>
+      <div class="macro-bar" id="macro-carbs">
+        <div class="macro-bar__header">
+          <span class="macro-bar__icon" style="--macro-clr: var(--clr-carbs);">🍞</span>
+          <span class="macro-bar__name">Carbs</span>
+          <span class="macro-bar__value"><span id="macro-carbs-val">0</span>g</span>
+        </div>
+        <div class="macro-bar__track">
+          <div class="macro-bar__fill" id="macro-carbs-fill" style="--macro-clr: var(--clr-carbs);"></div>
+        </div>
+      </div>
+      <div class="macro-bar" id="macro-fat">
+        <div class="macro-bar__header">
+          <span class="macro-bar__icon" style="--macro-clr: var(--clr-fat);">🥑</span>
+          <span class="macro-bar__name">Fat</span>
+          <span class="macro-bar__value"><span id="macro-fat-val">0</span>g</span>
+        </div>
+        <div class="macro-bar__track">
+          <div class="macro-bar__fill" id="macro-fat-fill" style="--macro-clr: var(--clr-fat);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Meal Sections ───────── -->
+    <section class="meals" id="meals-section">
+      <!-- Meals get injected here by JS -->
+    </section>
+
+    <!-- ───────── FAB (Add Entry) ───────── -->
+    <button class="fab" id="fab-add" aria-label="Add food entry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODAL — Add / Edit Entry                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-entry" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-entry-title">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-entry-title">Add Entry</h2>
+        <button class="btn btn--icon btn--ghost modal__close" id="modal-entry-close" aria-label="Close">&times;</button>
+      </div>
+      <form class="modal__body" id="form-entry" autocomplete="off">
+        <div class="form-group">
+          <label for="entry-name" class="form-label">Food Name</label>
+          <input type="text" id="entry-name" class="form-input" placeholder="e.g. Grilled Chicken Breast" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="entry-calories" class="form-label">Calories</label>
+            <input type="number" id="entry-calories" class="form-input" placeholder="0" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="entry-meal" class="form-label">Meal</label>
+            <select id="entry-meal" class="form-input form-select">
+              <option value="breakfast">🌅 Breakfast</option>
+              <option value="lunch">☀️ Lunch</option>
+              <option value="dinner">🌙 Dinner</option>
+              <option value="snack">🍿 Snack</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row--3">
+          <div class="form-group">
+            <label for="entry-protein" class="form-label">Protein (g)</label>
+            <input type="number" id="entry-protein" class="form-input" placeholder="0" min="0" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="entry-carbs" class="form-label">Carbs (g)</label>
+            <input type="number" id="entry-carbs" class="form-input" placeholder="0" min="0" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="entry-fat" class="form-label">Fat (g)</label>
+            <input type="number" id="entry-fat" class="form-input" placeholder="0" min="0" step="0.1" />
+          </div>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="entry-is-exercise" class="form-check__input" />
+          <label for="entry-is-exercise" class="form-check__label">This is exercise (calories burned)</label>
+        </div>
+
+        <input type="hidden" id="entry-id" />
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--secondary" id="btn-cancel-entry">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="btn-save-entry">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODAL — Settings                              -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-settings" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-settings-title">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-settings-title">Settings</h2>
+        <button class="btn btn--icon btn--ghost modal__close" id="modal-settings-close" aria-label="Close">&times;</button>
+      </div>
+      <form class="modal__body" id="form-settings" autocomplete="off">
+        <div class="form-group">
+          <label for="setting-goal" class="form-label">Daily Calorie Goal</label>
+          <input type="number" id="setting-goal" class="form-input" placeholder="2000" min="500" max="10000" required />
+        </div>
+
+        <div class="form-row form-row--3">
+          <div class="form-group">
+            <label for="setting-protein" class="form-label">Protein Goal (g)</label>
+            <input type="number" id="setting-protein" class="form-input" placeholder="150" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="setting-carbs" class="form-label">Carbs Goal (g)</label>
+            <input type="number" id="setting-carbs" class="form-input" placeholder="250" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="setting-fat" class="form-label">Fat Goal (g)</label>
+            <input type="number" id="setting-fat" class="form-input" placeholder="65" min="0" />
+          </div>
+        </div>
+
+        <div class="settings-danger">
+          <button type="button" class="btn btn--danger" id="btn-clear-all">Clear All Data</button>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--secondary" id="btn-cancel-settings">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="btn-save-settings">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  Toast Container                               -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
